@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universitas Cakrawala Nusantara</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#102a43;--blue:#1769aa;--cyan:#38bdf8;--ink:#183247;--muted:#647789;--pale:#f2f7fb}
+    *{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:var(--ink)}
+    h1,h2,h3,h4,.navbar-brand{font-family:'Manrope',sans-serif}
+    .navbar{background:#fff;box-shadow:0 4px 24px rgba(16,42,67,.06)}
+    .navbar-brand{font-weight:800;letter-spacing:-.6px;color:var(--navy)}
+    .brand-mark{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#1769aa,#38bdf8);color:white;margin-right:9px}
+    .nav-link{font-weight:600;color:#41576a!important}
+    .nav-link:hover{color:var(--blue)!important}
+    .btn-primary{background:var(--blue);border-color:var(--blue);border-radius:10px;padding:11px 20px;font-weight:700}
+    .btn-outline-primary{border-radius:10px;padding:11px 20px;font-weight:700}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(9,35,61,.94),rgba(17,76,116,.78)),url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff;padding:115px 0 100px}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025)}
+    .hero-content{position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:30px;font-size:.85rem;font-weight:700}
+    .hero h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.08;font-weight:800;letter-spacing:-2px;max-width:760px;margin:22px 0}
+    .hero p{font-size:1.1rem;color:#e0edf7;max-width:620px;line-height:1.8}
+    .hero .btn-light{border-radius:10px;padding:12px 21px;font-weight:700;color:var(--navy)}
+    .hero-note{font-size:.88rem;color:#d2e3ef;margin-top:22px}
+    .stats-wrap{margin-top:-42px;position:relative;z-index:2}
+    .stats{background:#fff;border-radius:18px;box-shadow:0 18px 55px rgba(16,42,67,.12);padding:26px}
+    .stat{border-right:1px solid #e6edf3}
+    .stat:last-child{border:0}
+    .stat strong{font:800 2rem 'Manrope';color:var(--blue)}
+    .stat span{display:block;color:var(--muted);font-size:.9rem;margin-top:4px}
+    section{padding:88px 0}
+    .section-kicker{color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    .section-title{font-size:clamp(2rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-1.2px;color:var(--navy);margin:10px 0 14px}
+    .section-lead{color:var(--muted);max-width:650px;line-height:1.75}
+    .program-card,.news-card,.event-card{height:100%;border:1px solid #e8eef3;border-radius:17px;overflow:hidden;background:white;transition:.25s;box-shadow:0 8px 25px rgba(16,42,67,.04)}
+    .program-card:hover,.news-card:hover,.event-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(16,42,67,.11)}
+    .program-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:#e8f4fc;color:var(--blue);font-size:1.45rem}
+    .program-card .card-body,.news-card .card-body{padding:25px}
+    .program-card h3,.news-card h3{font-size:1.12rem;font-weight:800;color:var(--navy)}
+    .program-card p,.news-card p{color:var(--muted);font-size:.94rem;line-height:1.7}
+    .text-link{color:var(--blue);font-weight:800;text-decoration:none}
+    .text-link:hover{text-decoration:underline}
+    .about-section{background:var(--pale)}
+    .about-photo{min-height:420px;border-radius:22px;background:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}
+    .photo-label{position:absolute;bottom:22px;left:22px;background:#fff;padding:17px 20px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+    .check-line{display:flex;gap:12px;margin:17px 0;color:#40586b}
+    .check-line i{color:#14966b;font-size:1.2rem}
+    .news-img{height:190px;object-fit:cover;width:100%}
+    .news-meta{font-size:.8rem;color:#7b8c9b}
+    .event-date{min-width:65px;text-align:center;background:#eaf5fc;color:var(--blue);border-radius:12px;padding:10px 8px}
+    .event-date b{font:800 1.45rem 'Manrope';display:block}
+    .event-date span{font-size:.75rem;font-weight:800;text-transform:uppercase}
+    .event-card{padding:22px;display:flex;gap:16px;align-items:flex-start}
+    .cta{background:linear-gradient(110deg,#0f3557,#1769aa);color:#fff;border-radius:22px;padding:48px}
+    .cta h2{font-weight:800;letter-spacing:-1px}
+    .cta p{color:#d6e7f4}
+    .form-control,.form-select{padding:12px 14px;border-radius:10px;border-color:#dce5ec}
+    .form-control:focus,.form-select:focus{border-color:#69b5e5;box-shadow:0 0 0 .2rem rgba(23,105,170,.12)}
+    footer{background:#0c2236;color:#c5d4df;padding:55px 0 25px}
+    footer a{color:#c5d4df;text-decoration:none}
+    footer a:hover{color:#fff}
+    .footer-brand{color:#fff;font-weight:800;font-family:'Manrope'}
+    @media(max-width:767px){.hero{padding:85px 0 85px}.stats{padding:18px}.stat{border:0;border-bottom:1px solid #e6edf3;padding:12px}.stat:last-child{border:0}.about-photo{min-height:300px}.cta{padding:32px 24px}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+      <span>CAKRAWALA <small class="d-block fw-semibold" style="font-size:.62rem;letter-spacing:2px;color:#668096">UNIVERSITAS NUSANTARA</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka navigasi"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#beranda">Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#program">Program Studi</a></li>
+        <li class="nav-item"><a class="nav-link" href="#berita">Berita & Agenda</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="#pendaftaran">Daftar Sekarang <i class="bi bi-arrow-right ms-1"></i></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="beranda">
+  <div class="container hero-content">
+    <span class="eyebrow"><i class="bi bi-stars"></i> Penerimaan Mahasiswa Baru 2027</span>
+    <h1>Temukan Potensimu,<br><span style="color:#7dd3fc">Ciptakan Masa Depan.</span></h1>
+    <p>Wujudkan cita-cita bersama Universitas Cakrawala Nusantara. Belajar, berkembang, dan bersiap menjadi generasi unggul yang membawa perubahan.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4">
+      <a href="#pendaftaran" class="btn btn-light">Mulai Pendaftaran <i class="bi bi-arrow-up-right ms-2"></i></a>
+      <a href="#program" class="btn btn-outline-light">Jelajahi Program Studi</a>
+    </div>
+    <div class="hero-note"><i class="bi bi-check-circle-fill me-2"></i>Pendaftaran Gelombang 1 dibuka hingga 31 Maret 2027</div>
+  </div>
+</header>
+
+<div class="container stats-wrap">
+  <div class="stats row g-0 text-center">
+    <div class="col-6 col-md-3 stat"><strong>5.200+</strong><span>Mahasiswa aktif</span></div>
+    <div class="col-6 col-md-3 stat"><strong>18</strong><span>Program studi</span></div>
+    <div class="col-6 col-md-3 stat"><strong>210+</strong><span>Dosen profesional</span></div>
+    <div class="col-6 col-md-3 stat"><strong>92%</strong><span>Lulusan terserap kerja*</span></div>
+  </div>
+  <p class="text-end mt-2 mb-0 small text-secondary">*Angka merupakan ilustrasi untuk contoh desain.</p>
+</div>
+
+<section id="tentang" class="about-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="about-photo">
+          <div class="photo-label"><div class="fw-bold text-dark">Belajar untuk berdampak</div><small class="text-secondary">Ilmu, karakter, dan kolaborasi</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="section-kicker">Tentang universitas</div>
+        <h2 class="section-title">Pendidikan yang membuka lebih banyak kemungkinan.</h2>
+        <p class="section-lead">Universitas Cakrawala Nusantara hadir sebagai ruang tumbuh bagi pembelajar yang ingin mengembangkan ilmu, kreativitas, dan kepemimpinan untuk masa depan.</p>
+        <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Kurikulum relevan dengan perkembangan dunia kerja.</span></div>
+        <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Dosen dan lingkungan belajar yang mendukung.</span></div>
+        <div class="check-line"><i class="bi bi-check-circle-fill"></i><span>Kesempatan mengembangkan karya dan pengalaman.</span></div>
+        <a href="#program" class="text-link d-inline-block mt-3">Kenali program studi <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-kicker">Pilihan akademik</div>
+      <h2 class="section-title">Temukan bidang yang kamu sukai</h2>
+      <p class="section-lead mx-auto">Pilih program studi yang sesuai dengan minat dan rencana masa depanmu.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-laptop"></i></div><h3>Informatika</h3><p>Pelajari pemrograman, kecerdasan buatan, dan pengembangan teknologi digital.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-briefcase"></i></div><h3>Manajemen</h3><p>Kembangkan kemampuan mengelola organisasi, bisnis, dan sumber daya.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-calculator"></i></div><h3>Akuntansi</h3><p>Bangun keahlian dalam pelaporan keuangan, audit, dan analisis bisnis.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-megaphone"></i></div><h3>Ilmu Komunikasi</h3><p>Asah keterampilan komunikasi, media, hubungan masyarakat, dan kreativitas.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-people"></i></div><h3>Administrasi Publik</h3><p>Pelajari tata kelola, kebijakan publik, dan pelayanan masyarakat.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+      <div class="col-md-6 col-lg-4"><div class="program-card"><div class="card-body"><div class="program-icon mb-4"><i class="bi bi-book"></i></div><h3>Pendidikan Bahasa Inggris</h3><p>Persiapkan diri menjadi pendidik dan komunikator lintas budaya.</p><a class="text-link" href="#pendaftaran">Pelajari lebih lanjut <i class="bi bi-arrow-right"></i></a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="berita" class="about-section">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div><div class="section-kicker">Informasi kampus</div><h2 class="section-title mb-0">Berita & agenda terbaru</h2></div>
+      <a href="#pendaftaran" class="text-link">Informasi penerimaan <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4 mb-5">
+      <div class="col-md-4"><article class="news-card"><img class="news-img" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80" alt="Mahasiswa berdiskusi"><div class="card-body"><div class="news-meta mb-2">12 Desember 2026 · Akademik</div><h3>Mahasiswa berkolaborasi dalam proyek inovasi digital</h3><p>Kolaborasi lintas program studi menghasilkan gagasan baru untuk menjawab tantangan masyarakat.</p><a href="#pendaftaran" class="text-link">Baca selengkapnya <i class="bi bi-arrow-right"></i></a></div></article></div>
+      <div class="col-md-4"><article class="news-card"><img class="news-img" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="Laboratorium teknologi"><div class="card-body"><div class="news-meta mb-2">5 Desember 2026 · Fasilitas</div><h3>Fasilitas laboratorium untuk pengalaman belajar</h3><p>Ruang praktik mendukung mahasiswa mengembangkan keterampilan dan karya secara langsung.</p><a href="#pendaftaran" class="text-link">Baca selengkapnya <i class="bi bi-arrow-right"></i></a></div></article></div>
+      <div class="col-md-4"><article class="news-card"><img class="news-img" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Kegiatan sukarelawan"><div class="card-body"><div class="news-meta mb-2">28 November 2026 · Pengabdian</div><h3>Mahasiswa ikut berkontribusi bagi masyarakat</h3><p>Kegiatan pengabdian menjadi kesempatan menerapkan ilmu dan membangun kepedulian sosial.</p><a href="#pendaftaran" class="text-link">Baca selengkapnya <i class="bi bi-arrow-right"></i></a></div></article></div>
+    </div>
+    <h3 class="fw-bold mb-3" style="color:var(--navy)">Agenda mendatang</h3>
+    <div class="row g-3">
+      <div class="col-lg-4"><div class="event-card"><div class="event-date"><b>15</b><span>Jan 2027</span></div><div><h4 class="h6 fw-bold">Open House Kampus</h4><p class="small text-secondary mb-0">Tur kampus, konsultasi program studi, dan sesi tanya jawab.</p></div></div></div>
+      <div class="col-lg-4"><div class="event-card"><div class="event-date"><b>20</b><span>Feb 2027</span></div><div><h4 class="h6 fw-bold">Seminar Teknologi</h4><p class="small text-secondary mb-0">Diskusi tren teknologi dan peluang inovasi masa depan.</p></div></div></div>
+      <div class="col-lg-4"><div class="event-card"><div class="event-date"><b>31</b><span>Mar 2027</span></div><div><h4 class="h6 fw-bold">Penutupan Gelombang 1</h4><p class="small text-secondary mb-0">Batas akhir pendaftaran mahasiswa baru gelombang pertama.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pendaftaran">
+  <div class="container">
+    <div class="cta mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8"><div class="section-kicker text-info">Langkah pertamamu dimulai di sini</div><h2 class="display-6 mt-2">Siap menjadi bagian dari Cakrawala?</h2><p class="mb-0">Isi formulir minat pendaftaran dan tim admisi kami akan menghubungimu.</p></div>
+        <div class="col-lg-4 text-lg-end"><a href="#form-daftar" class="btn btn-light fw-bold px-4 py-3">Isi Formulir <i class="bi bi-arrow-down ms-2"></i></a></div>
+      </div>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-4"><div class="section-kicker">Penerimaan mahasiswa baru</div><h2 class="section-title">Formulir minat pendaftaran</h2><p class="text-secondary">Lengkapi data berikut untuk simulasi pendaftaran.</p></div>
+        <form id="form-daftar" class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+          <div class="mb-3"><label class="form-label fw-semibold" for="nama">Nama lengkap</label><input class="form-control" id="nama" name="nama" placeholder="Masukkan nama lengkap" required></div>
+          <div class="mb-3"><label class="form-label fw-semibold" for="email">Email aktif</label><input class="form-control" id="email" name="email" type="email" placeholder="nama@email.com" required></div>
+          <div class="mb-3"><label class="form-label fw-semibold" for="telepon">Nomor WhatsApp</label><input class="form-control" id="telepon" name="telepon" type="tel" placeholder="08xxxxxxxxxx" required></div>
+          <div class="mb-4"><label class="form-label fw-semibold" for="prodi">Program studi pilihan</label><select class="form-select" id="prodi" name="prodi" required><option value="">Pilih program studi</option><option>Informatika</option><option>Manajemen</option><option>Akuntansi</option><option>Ilmu Komunikasi</option><option>Administrasi Publik</option><option>Pendidikan Bahasa Inggris</option></select></div>
+          <button class="btn btn-primary w-100" type="submit">Kirim formulir <i class="bi bi-send ms-2"></i></button>
+          <div id="formMessage" class="alert alert-success mt-3 mb-0 d-none" role="status">Terima kasih! Formulir simulasi berhasil diisi. Data belum dikirim ke server.</div>
+          <p class="small text-secondary mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Ini adalah formulir demonstrasi. Data tidak disimpan atau dikirim.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-5"><div class="footer-brand fs-5 mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Universitas Cakrawala Nusantara</div><p class="small" style="max-width:390px">Membangun generasi pembelajar yang berpengetahuan, berkarakter, dan siap berkontribusi bagi masa depan.</p></div>
+      <div class="col-6 col-lg-3"><h6 class="text-white fw-bold">Jelajahi</h6><ul class="list-unstyled small lh-lg"><li><a href="#tentang">Tentang kami</a></li><li><a href="#program">Program studi</a></li><li><a href="#berita">Berita & agenda</a></li></ul></div>
+      <div class="col-6 col-lg-4"><h6 class="text-white fw-bold">Hubungi kami</h6><p class="small mb-2"><i class="bi bi-geo-alt me-2"></i>Alamat kampus (isi sesuai data asli)</p><p class="small mb-2"><i class="bi bi-envelope me-2"></i>admisi@cakrawala.ac.id</p><p class="small"><i class="bi bi-telephone me-2"></i>(021) 1234 5678</p></div>
+    </div>
+    <hr class="border-secondary opacity-50 my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2 small"><span>© 2026 Universitas Cakrawala Nusantara. Contoh desain website.</span><span>Dirancang dengan Bootstrap 5</span></div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('form-daftar').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(this.checkValidity()){
+      document.getElementById('formMessage').classList.remove('d-none');
+      document.getElementById('formMessage').scrollIntoView({behavior:'smooth',block:'nearest'});
+      this.reset();
+    } else { this.reportValidity(); }
+  });
+</script>
+</body>
+</html>
